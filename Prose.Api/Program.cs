@@ -5,6 +5,7 @@ using Microsoft.OpenApi;
 using Prose.Api.Common.Options;
 using Prose.Api.Common.Routing;
 using Prose.Api.Common.Services;
+using Prose.Api.Common.Validation;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -96,6 +97,7 @@ builder.Services.AddValidatorsFromAssembly(
 builder.Services.AddMediator(options =>
 {
     options.Assemblies = [typeof(Program)];
+    options.PipelineBehaviors = [typeof(ValidationBehavior<,>)];
     options.ServiceLifetime = ServiceLifetime.Scoped;
     options.GenerateTypesAsInternal = true;
 });
