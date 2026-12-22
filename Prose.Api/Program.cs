@@ -6,6 +6,7 @@ using Prose.Api.Common.Options;
 using Prose.Api.Common.Routing;
 using Prose.Api.Common.Services;
 using Prose.Api.Common.Validation;
+using Prose.Api.Data;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -101,6 +102,8 @@ builder.Services.AddMediator(options =>
     options.ServiceLifetime = ServiceLifetime.Scoped;
     options.GenerateTypesAsInternal = true;
 });
+
+builder.Services.AddProseDbContext(builder.Configuration);
 
 builder.Services.AddProblemDetails();
 

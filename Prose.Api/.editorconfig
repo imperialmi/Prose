@@ -1,0 +1,3 @@
+# Migrations
+[Data/Migrations/*.cs]
+generated_code = true
