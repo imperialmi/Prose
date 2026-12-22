@@ -33,6 +33,19 @@ jobs:
             web:
               - 'prose-web/**'
 
+      - name: Save changes
+        run: |
+          cat <<EOF > changes.txt
+          api=${{ steps.changes.outputs.api }}
+          web=${{ steps.changes.outputs.web }}
+          EOF
+
+      - name: Upload changes
+        uses: actions/upload-artifact@v7
+        with:
+          name: changes
+          path: changes.txt
+
   build-api:
     needs: changes
     if: needs.changes.outputs.api == 'true'
