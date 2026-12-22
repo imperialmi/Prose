@@ -2,6 +2,7 @@ using Asp.Versioning;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 using Prose.Api.Common.Options;
+using Prose.Api.Common.Services;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -79,6 +80,8 @@ var assembly = typeof(Program).Assembly;
 builder.Services.AddSingleton(TimeProvider.System);
 
 builder.Services.AddOptionsFromAssembly(assembly);
+
+builder.Services.AddServicesFromAssembly(assembly);
 
 builder.Services.AddProblemDetails();
 
