@@ -4,4 +4,7 @@
     <File Path="Directory.Build.props" />
     <File Path="Directory.Packages.props" />
   </Folder>
+  <Folder Name="/src/">
+    <Project Path="Prose.Api/Prose.Api.csproj" Id="b8b80fe9-8935-42cb-829d-562cb755bb3d" />
+  </Folder>
 </Solution>
