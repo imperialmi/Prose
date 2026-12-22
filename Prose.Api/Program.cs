@@ -109,7 +109,9 @@ FusionCacheDependencyInjectionExtensions
     .AddFusionCache(builder.Services)
     .AddProseDbContext(builder.Configuration);
 
-builder.Services.AddHealthChecks();
+builder.Services
+    .AddHealthChecks()
+    .AddSelfHealthCheck();
 
 builder.Services.AddProblemDetails();
 
