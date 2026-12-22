@@ -73,6 +73,8 @@ builder.Services
         });
     });
 
+builder.Services.AddSingleton(TimeProvider.System);
+
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
