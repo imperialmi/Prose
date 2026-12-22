@@ -9,6 +9,7 @@ using Prose.Api.Common.Services;
 using Prose.Api.Common.Validation;
 using Prose.Api.Data;
 using Prose.Api.Data.Caching;
+using Prose.Api.Data.Diagnostics;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -111,7 +112,8 @@ FusionCacheDependencyInjectionExtensions
 
 builder.Services
     .AddHealthChecks()
-    .AddSelfHealthCheck();
+    .AddSelfHealthCheck()
+    .AddProseDbHealthCheck(builder.Configuration);
 
 builder.Services.AddProblemDetails();
 
