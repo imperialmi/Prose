@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using FluentValidation;
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 using Prose.Api.Common.Options;
@@ -87,6 +88,10 @@ builder.Services.AddServicesFromAssembly(assembly);
 builder.Services.AddEndpointsFromAssembly(assembly);
 
 builder.Services.AddEndpointConfigurationsFromAssembly(assembly);
+
+builder.Services.AddValidatorsFromAssembly(
+    assembly,
+    includeInternalTypes: true);
 
 builder.Services.AddProblemDetails();
 
