@@ -32,6 +32,25 @@ jobs:
         id: changes
         run: cat changes.txt >> "$GITHUB_OUTPUT"
 
+      - name: Download migration bundle
+        if: steps.changes.outputs.migration == 'true'
+        uses: actions/download-artifact@v7
+        with:
+          name: efbundle
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract migration bundle
+        if: steps.changes.outputs.migration == 'true'
+        run: tar -xzf efbundle.tar.gz
+
+      - name: Apply migrations
+        if: steps.changes.outputs.migration == 'true'
+        env:
+          ASPNETCORE_ENVIRONMENT: ${{ vars.ASPNETCORE_ENVIRONMENT }}
+          ConnectionStrings__Database: ${{ secrets.DATABASE_CONNECTION_STRING }}
+        run: ./efbundle
+
       - name: Deploy API
         if: steps.changes.outputs.api == 'true'
         run: >

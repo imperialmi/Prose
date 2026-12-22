@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
 
     outputs:
+      migration: ${{ steps.changes.outputs.migration }}
       api: ${{ steps.changes.outputs.api }}
       web: ${{ steps.changes.outputs.web }}
 
@@ -26,6 +27,8 @@ jobs:
         id: changes
         with:
           filters: |
+            migration:
+              - 'Prose.Api/Data/Migrations/**'
             api:
               - 'Directory.Build.props'
               - 'Directory.Packages.props'
@@ -36,6 +39,7 @@ jobs:
       - name: Save changes
         run: |
           cat <<EOF > changes.txt
+          migration=${{ steps.changes.outputs.migration }}
           api=${{ steps.changes.outputs.api }}
           web=${{ steps.changes.outputs.web }}
           EOF
@@ -64,11 +68,38 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
+      - name: Restore .NET tools
+        if: needs.changes.outputs.migration == 'true'
+        run: dotnet tool restore
+
       - name: Restore
         run: dotnet restore
 
       - name: Build
         run: dotnet build --no-restore --configuration Release
+
+      - name: Build migration bundle
+        if: needs.changes.outputs.migration == 'true'
+        run: >
+          dotnet ef migrations bundle
+          --configuration Release
+          --self-contained
+          --target-runtime linux-x64
+          --output artifacts/efbundle
+          --force
+
+      - name: Package migration bundle
+        if: needs.changes.outputs.migration == 'true'
+        run: tar -czf artifacts/efbundle.tar.gz -C artifacts efbundle
+
+      - name: Upload migration bundle
+        if: needs.changes.outputs.migration == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: efbundle
+          path: Prose.Api/artifacts/efbundle.tar.gz
+          if-no-files-found: error
+          retention-days: 7
 
   build-web:
     needs: changes
