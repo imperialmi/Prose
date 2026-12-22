@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Prose.Api.Data;
 
@@ -12,7 +13,8 @@ internal static class ProseDbContextDependencyInjectionExtensions
             ?? throw new InvalidOperationException(
                 "Connection string 'Database' is not configured.");
 
-        return services.AddDbContext<ProseDbContext>(options =>
-            options.UseNpgsql(connectionString));
+        return services.AddDbContext<ProseDbContext>((sp, options) => options
+            .UseNpgsql(connectionString)
+            .AddInterceptors(sp.GetServices<IInterceptor>()));
     }
 }
