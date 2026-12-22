@@ -7,6 +7,7 @@ using Prose.Api.Common.Routing;
 using Prose.Api.Common.Services;
 using Prose.Api.Common.Validation;
 using Prose.Api.Data;
+using Prose.Api.Data.Caching;
 using Scalar.AspNetCore;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -103,7 +104,9 @@ builder.Services.AddMediator(options =>
     options.GenerateTypesAsInternal = true;
 });
 
-builder.Services.AddProseDbContext(builder.Configuration);
+FusionCacheDependencyInjectionExtensions
+    .AddFusionCache(builder.Services)
+    .AddProseDbContext(builder.Configuration);
 
 builder.Services.AddProblemDetails();
 
