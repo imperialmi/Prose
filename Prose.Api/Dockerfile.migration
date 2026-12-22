@@ -1,0 +1,24 @@
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
+WORKDIR /src
+
+COPY ["dotnet-tools.json", "."]
+RUN dotnet tool restore
+
+COPY ["Directory.Build.props", "."]
+COPY ["Directory.Packages.props", "."]
+COPY ["Prose.Api/Prose.Api.csproj", "Prose.Api/"]
+RUN dotnet restore Prose.Api/Prose.Api.csproj
+
+COPY . .
+RUN dotnet tool run dotnet-ef migrations bundle \
+    --project Prose.Api/Prose.Api.csproj \
+    --configuration Release \
+    --output /artifacts/efbundle \
+    --force
+
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
+WORKDIR /artifacts
+
+COPY --from=build /artifacts ./
+USER $APP_UID
+ENTRYPOINT ["./efbundle"]
