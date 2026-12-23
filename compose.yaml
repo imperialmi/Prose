@@ -1,0 +1,63 @@
+services:
+  postgres:
+    image: postgres:18
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DATABASE}
+      POSTGRES_USER: ${POSTGRES_USERNAME}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USERNAME} -d ${POSTGRES_DATABASE}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  migration:
+    build:
+      context: .
+      dockerfile: Prose.Api/Dockerfile.migration
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT}
+      ConnectionStrings__Database: Host=postgres; Port=5432; Database=${POSTGRES_DATABASE}; Username=${POSTGRES_USERNAME}; Password=${POSTGRES_PASSWORD}; GSS Encryption Mode=Disable;
+      Account__Email: ${ACCOUNT_EMAIL}
+      Account__Password: ${ACCOUNT_PASSWORD}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Prose.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT}
+      ConnectionStrings__Database: Host=postgres; Port=5432; Database=${POSTGRES_DATABASE}; Username=${POSTGRES_USERNAME}; Password=${POSTGRES_PASSWORD}; GSS Encryption Mode=Disable;
+      Jwt__SigningKey: ${JWT_SIGNING_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migration:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: prose-web/Dockerfile
+    ports:
+      - "8000:80"
+    depends_on:
+      api:
+        condition: service_started
+
+volumes:
+  postgres_data:
