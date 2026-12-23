@@ -29,6 +29,7 @@ jobs:
           filters: |
             migration:
               - 'Prose.Api/Data/Migrations/**'
+              - 'Prose.Api/Data/Seeding/**'
             api:
               - 'Directory.Build.props'
               - 'Directory.Packages.props'
