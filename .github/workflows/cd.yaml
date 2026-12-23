@@ -49,6 +49,8 @@ jobs:
         env:
           ASPNETCORE_ENVIRONMENT: ${{ vars.ASPNETCORE_ENVIRONMENT }}
           ConnectionStrings__Database: ${{ secrets.DATABASE_CONNECTION_STRING }}
+          Account__Email: ${{ secrets.ACCOUNT_EMAIL }}
+          Account__Password: ${{ secrets.ACCOUNT_PASSWORD }}
         run: ./efbundle
 
       - name: Deploy API
