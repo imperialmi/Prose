@@ -24,6 +24,7 @@ internal sealed class TokenFamily :
     }
 
     public Account Account { get; } = null!;
+    public ICollection<RefreshToken> RefreshTokens { get; } = [];
 
     public uint RowVersion { get; }
 
