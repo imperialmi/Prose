@@ -22,6 +22,8 @@ internal sealed class Account :
         set => UpdatedAt = value;
     }
 
+    public PasswordCredential? PasswordCredential { get; }
+
     public uint RowVersion { get; }
 
     private Account(Id<Account> id) : base(id)
