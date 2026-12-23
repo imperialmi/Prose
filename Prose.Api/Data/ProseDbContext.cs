@@ -1,5 +1,6 @@
 ﻿using EntityFramework.Exceptions.PostgreSQL;
 using Microsoft.EntityFrameworkCore;
+using Prose.Api.Domain.Entities;
 
 namespace Prose.Api.Data;
 
@@ -7,6 +8,8 @@ internal sealed class ProseDbContext(
     DbContextOptions<ProseDbContext> options
 ) : DbContext(options)
 {
+    public DbSet<Account> Accounts => Set<Account>();
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         optionsBuilder.UseExceptionProcessor();
