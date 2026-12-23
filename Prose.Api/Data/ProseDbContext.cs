@@ -12,6 +12,7 @@ internal sealed class ProseDbContext(
     public DbSet<PasswordCredential> PasswordCredentials => Set<PasswordCredential>();
     public DbSet<TokenFamily> TokenFamilies => Set<TokenFamily>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<Post> Posts => Set<Post>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
