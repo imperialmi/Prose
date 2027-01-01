@@ -119,7 +119,6 @@ jobs:
         uses: pnpm/setup@v3
         with:
           working-directory: prose-web
-          version: 12
           runtime: node@26
           cache: true
           require-lockfile: true
