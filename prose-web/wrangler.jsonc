@@ -1,11 +1,11 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "prose",
   "compatibility_date": "2026-12-22",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "./dist",
     "not_found_handling": "single-page-application"
   }
 }
